@@ -14,23 +14,6 @@ export function FiscalStrip() {
   );
 }
 
-export function Versus() {
-  const rows = [
-    ['A sale', 'Entered in a bill, a stock sheet and a ledger', 'Recorded once, then used for dues, stock and books'],
-    ['Money due', 'Totalled by hand from several sheets', 'Read from the customer statement'],
-    ['A report figure', 'Traced through formulas and files', 'Opened to the voucher behind it'],
-    ['Month end', 'Depends on copies staying in step', 'A reviewed close, with locking planned'],
-  ];
-  return (
-    <div className="scroll" tabIndex={0} role="region" aria-label="Separate spreadsheets compared with connected books">
-      <table className="cmp vs">
-        <thead><tr><th scope="col">Task</th><th scope="col">Separate spreadsheets, often</th><th scope="col">NEXA Books is designed for</th></tr></thead>
-        <tbody>{rows.map(([a, b, c]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
-      </table>
-    </div>
-  );
-}
-
 const terms = [
   ['BS date', 'A date in the Bikram Sambat calendar used in Nepal.'],
   ['Fiscal year', 'Nepal’s runs from Shrawan to Ashadh.'],

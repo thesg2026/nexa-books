@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Mail, Phone, MessageCircle, Camera, ThumbsUp, Briefcase, Copy } from 'lucide-react';
+import { Mail, Phone, Copy } from 'lucide-react';
 import { PageHero, Section, FaqList, Steps, switchSteps, CtaBand } from '../components/Shared';
-import { SaleSimulator } from '../components/SaleSimulator';
-import { MonthClose } from '../components/MonthClose';
-import { Glossary, Versus } from '../components/Extras';
-import { Questions, TwoViews } from '../components/Questions';
+import { Glossary } from '../components/Extras';
+import { QuestionList } from '../components/Editorial';
+import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 import { Reveal } from '../lib/motion';
 import { contact, enquiry, routes } from '../config/site';
 
@@ -24,7 +23,6 @@ export function Resources() {
           {checklist.map((c) => <label key={c}><input type="checkbox" checked={done.includes(c)} onChange={(e) => setDone(e.target.checked ? [...done, c] : done.filter((x) => x !== c))} />{c}</label>)}
         </div>
       </Section>
-      <Section tone="white" title="Practise a month-end close"><MonthClose /></Section>
       <Section title="Words you will meet" lede="Plain meanings of common accounting and tax terms."><Glossary /></Section>
       <Section tone="white" title="How switching works"><Steps items={switchSteps} /></Section>
       <Section title="Sample reports" lede="Statement, ageing, trial balance, profit and loss, and stock valuation."><a className="nb-btn nb-btn--navy" href={`${routes.preview}#reports`}>Open sample reports</a></Section>
@@ -41,10 +39,7 @@ export function Why() {
   return (
     <>
       <PageHero kicker="Why NEXA Books" title="Answers to the questions you already ask." lede="The product is designed around four of them." />
-      <Section title="Four business questions"><Questions /></Section>
-      <Section tone="white" title="Spreadsheets and connected books"><Versus /></Section>
-      <Section title="One sale, two views"><TwoViews /></Section>
-      <Section tone="white" title="Try the second question yourself"><SaleSimulator /></Section>
+      <Section title="Four business questions"><QuestionList /></Section>
       <CtaBand />
     </>
   );
@@ -75,10 +70,10 @@ export function Contact() {
   const cards = [
     { icon: Phone, t: 'Phone', v: contact.phoneDisplay, href: contact.phoneHref, copy: contact.phoneDisplay },
     { icon: Mail, t: 'Email', v: contact.email, href: enquiry.general, copy: contact.email },
-    { icon: MessageCircle, t: 'WhatsApp', v: 'Message the team', href: contact.whatsappUrl },
-    { icon: ThumbsUp, t: 'Facebook', v: 'NEXA Advisory and Consulting', href: contact.facebookUrl },
-    { icon: Camera, t: 'Instagram', v: 'nexa.advisory.consulting', href: contact.instagramUrl },
-    { icon: Briefcase, t: 'LinkedIn', v: 'Company page', href: contact.linkedinUrl },
+    { icon: FaWhatsapp, t: 'WhatsApp', v: 'Message the team', href: contact.whatsappUrl },
+    { icon: FaFacebookF, t: 'Facebook', v: 'NEXA Advisory and Consulting', href: contact.facebookUrl },
+    { icon: FaInstagram, t: 'Instagram', v: 'nexa.advisory.consulting', href: contact.instagramUrl },
+    { icon: FaLinkedinIn, t: 'LinkedIn', v: 'Company page', href: contact.linkedinUrl },
   ];
   return (
     <>

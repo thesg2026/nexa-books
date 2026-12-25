@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Bot, MessageCircle, Send, X } from 'lucide-react';
+import { Bot, Send, X } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa6';
 import { contact } from '../config/site';
 import { answer, quick, type Reply } from '../data/bot';
 
@@ -45,9 +46,9 @@ export function Floating({ tick }: { tick: number }) {
         </div>
       )}
       <div className="fab">
-        <a className="fab__wa" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><MessageCircle size={26} aria-hidden="true" /><span>WhatsApp</span></a>
+        <a className="fab__wa" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp"><FaWhatsapp size={32} aria-hidden="true" /></a>
         <button ref={toggle} type="button" className="fab__bot" aria-expanded={open} aria-label={open ? 'Close assistant' : 'Open assistant'} onClick={() => setOpen(!open)}>
-          {open ? <X size={26} aria-hidden="true" /> : <Bot size={26} aria-hidden="true" />}<span>Ask us</span>
+          {open ? <X size={26} aria-hidden="true" /> : <Bot size={28} aria-hidden="true" />}
         </button>
       </div>
     </>

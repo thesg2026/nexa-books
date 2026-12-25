@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { features } from '../data/features';
 import { catalogue } from '../data/catalogue';
-import { PageHero, CtaBand } from '../components/Shared';
+import { PageHero, CtaBand, Section } from '../components/Shared';
+import { ModeCompare } from '../components/ModeCompare';
 import { Reveal } from '../lib/motion';
 
 export function Features() {
@@ -27,6 +28,7 @@ export function Features() {
           </Reveal>); })}
         {!list.length && <p>Nothing matches “{q}”. Try another word or ask the assistant.</p>}
       </div></div>
+      <Section tone="white" title="Accounting Only, or with billing"><ModeCompare /></Section>
       <CtaBand />
     </>
   );

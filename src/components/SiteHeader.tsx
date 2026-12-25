@@ -1,72 +1,79 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
-import { nav, routes, enquiry } from '../config/site';
+import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type MouseEvent as RMouseEvent } from 'react';
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
+import { routes, enquiry } from '../config/site';
+import { menus } from '../data/menu';
+
+const desktopHover = () => matchMedia('(hover: hover) and (min-width: 1061px)').matches;
 
 export function SiteHeader({ path = '/' }: { path?: string }) {
   const [open, setOpen] = useState<string | null>(null);
-  const [menu, setMenu] = useState(false);
+  const [drawer, setDrawer] = useState(false);
   const ref = useRef<HTMLElement>(null);
+  const timer = useRef<number>(undefined);
+
+  const close = () => { clearTimeout(timer.current); setOpen(null); setDrawer(false); };
 
   useEffect(() => {
-    const onDown = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) { setOpen(null); setMenu(false); }
-    };
-    const onKey = (e: KeyboardEvent) => {
+    const down = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) close(); };
+    const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       const trigger = ref.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]');
-      setOpen(null); setMenu(false); trigger?.focus();
+      close(); trigger?.focus();
     };
-    document.addEventListener('pointerdown', onDown);
-    document.addEventListener('keydown', onKey);
-    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey); };
+    document.addEventListener('pointerdown', down);
+    document.addEventListener('keydown', key);
+    return () => { document.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); clearTimeout(timer.current); };
   }, []);
 
-  const close = () => { setOpen(null); setMenu(false); };
+  const enter = (label: string) => (e: RPointerEvent) => {
+    if (e.pointerType !== 'mouse' || !desktopHover()) return;
+    clearTimeout(timer.current); setOpen(label);
+  };
+  const leave = (e: RPointerEvent) => {
+    if (e.pointerType !== 'mouse' || !desktopHover()) return;
+    timer.current = window.setTimeout(() => setOpen(null), 180);
+  };
+  // A mouse click keeps the hovered menu open; touch and keyboard toggle it.
+  const press = (label: string) => (e: RMouseEvent) => setOpen((o) => (e.detail > 0 && desktopHover() ? label : o === label ? null : label));
 
   return (
-    <header className="nb-header" ref={ref}>
+    <header className="hd" ref={ref}>
       <a className="nb-skip" href="#main">Skip to content</a>
-      <div className="nb-wrap nb-header__row">
-        <a className="nb-brand" href={routes.home}>
-          <span className="nb-brand__mark" aria-hidden="true">N</span>
+      <div className="nb-wrap hd__row">
+        <a className="hd__brand" href={routes.home} onClick={close}>
+          <span className="hd__mark" aria-hidden="true">N</span>
           <span><strong>NEXA Books</strong><small>by NEXA Advisory</small></span>
         </a>
-
-        <button type="button" className="nb-menubtn" aria-label="Menu" aria-expanded={menu} aria-controls="nb-nav"
-          onClick={() => { setMenu(!menu); setOpen(null); }}>
-          {menu ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}<span className="nb-menubtn__text">Menu</span>
+        <button type="button" className="hd__burger" aria-label="Menu" aria-expanded={drawer} aria-controls="hd-nav" onClick={() => { setDrawer(!drawer); setOpen(null); }}>
+          {drawer ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
-
-        <nav id="nb-nav" className={`nb-nav${menu ? ' is-open' : ''}`} aria-label="Main">
+        <nav id="hd-nav" className={`hd__nav${drawer ? ' is-open' : ''}`} aria-label="Main">
           <ul>
-            {nav.map((item) => (
-              <li key={item.label}
-                onBlur={(e) => {
-                  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node))
-                    setOpen((o) => (o === item.label ? null : o));
-                }}>
-                {item.children ? (
-                  <>
-                    <button type="button" className="nb-navlink" aria-expanded={open === item.label}
-                      aria-controls={`nb-sub-${item.label}`}
-                      onClick={() => setOpen(open === item.label ? null : item.label)}>
-                      {item.label}<ChevronDown size={16} aria-hidden="true" />
-                    </button>
-                    <ul id={`nb-sub-${item.label}`} className="nb-sub" hidden={open !== item.label}>
-                      {item.children.map((c) => (
-                        <li key={c.label}><a href={c.href} onClick={close}><span>{c.label}</span><small>{c.note}</small></a></li>
+            {menus.map((m) => (
+              <li key={m.label} onPointerEnter={enter(m.label)} onPointerLeave={leave}
+                onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen((o) => (o === m.label ? null : o)); }}>
+                <button type="button" className={`hd__link${path === m.href ? ' is-current' : ''}`} aria-expanded={open === m.label} aria-controls={`mega-${m.label}`} onClick={press(m.label)}>
+                  {m.label}<ChevronDown size={15} aria-hidden="true" />
+                </button>
+                <div id={`mega-${m.label}`} className="mega" hidden={open !== m.label}>
+                  <div className="nb-wrap mega__in">
+                    <ul className={m.links.length > 4 ? 'mega__links mega__links--wide' : 'mega__links'}>
+                      {m.links.map(({ label, note, href, icon: Icon }) => (
+                        <li key={label}><a href={href} onClick={close}><span className="mega__icon"><Icon size={20} aria-hidden="true" /></span><span><strong>{label}</strong><small>{note}</small></span></a></li>
                       ))}
                     </ul>
-                  </>
-                ) : (
-                  <a className="nb-navlink" href={item.href} onClick={close} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
-                )}
+                    <div className="mega__aside">
+                      <p><strong>{m.aside.title}</strong></p><p>{m.aside.text}</p>
+                      <a href={m.aside.href} onClick={close}>{m.aside.cta}<ArrowRight size={16} aria-hidden="true" /></a>
+                    </div>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
         </nav>
-        <a className="nb-btn nb-btn--navy nb-header__cta" href={enquiry.pilot}>Request Pilot Access</a>
+        <a className="nb-btn nb-btn--gold hd__cta" href={enquiry.pilot}>Request Pilot Access</a>
       </div>
     </header>
   );
