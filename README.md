@@ -4,6 +4,11 @@ React, TypeScript and Vite. Install Node 22 or newer, run `npm ci`, then `npm ru
 
 Pages: / /features /industries /product-preview /pricing /resources /faqs /why-nexa-books /about /contact
 
+## Work in VS Code
+First time: `git clone https://github.com/thesg2026/nexa-books.git`, open the folder, then run `npm ci` and `npm run dev`.
+Later: `git pull` (or Source Control, Pull) before you start. Run `npm ci` again if `package-lock.json` changed.
+The same commands are under Terminal, Run Task.
+
 ## Edit here
 - Contact details, routes, navigation: `src/config/site.ts`
 - Sample figures: `src/data/demo.ts`
