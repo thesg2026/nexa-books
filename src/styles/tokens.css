@@ -7,7 +7,7 @@
   --nb-success:#1F6B45; --nb-focus:#1D5FD0;
   --nb-radius:14px; --nb-radius-sm:12px;
   --nb-shadow:0 1px 2px rgb(11 31 59/.06),0 18px 40px -24px rgb(11 31 59/.28);
-  --nb-serif:'Source Serif 4 Variable',Georgia,serif;
-  --nb-sans:'Inter Variable',system-ui,sans-serif;
+  --nb-serif:'Newsreader Variable',Georgia,serif;
+  --nb-sans:'Instrument Sans Variable',system-ui,sans-serif;
   --nb-wrap:1184px;
 }

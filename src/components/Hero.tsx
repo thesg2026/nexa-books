@@ -44,9 +44,10 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__aurora" aria-hidden="true" />
+      <div className="hero__aurora" aria-hidden="true" />
       <div className="nb-wrap hero__grid">
         <div className="hero__copy">
-          <p className="hero__pill">Accounting software for Nepal</p>
+          <p className="hero__pill">NEXA Books · by NEXA Advisory and Consulting</p>
           <h1 id="hero-title">From the invoice to the <em>ledger.</em></h1>
           <p className="hero__lede">Accounting, billing and inventory software designed for Nepali businesses.</p>
           <p className="hero__sub">Bring sales, stock and books together, so you and your accountant work from the same figures.</p>

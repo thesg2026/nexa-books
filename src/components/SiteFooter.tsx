@@ -1,4 +1,4 @@
-import { Mail, Phone, ArrowUp, ArrowUpRight, Globe } from 'lucide-react';
+import { Mail, Phone, ArrowUp, Globe } from 'lucide-react';
 import { FaWhatsapp, FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 import { contact, routes, enquiry } from '../config/site';
 
@@ -31,7 +31,7 @@ export function SiteFooter() {
       <div className="nb-wrap">
         <ul className="ft__reach">
           {reach.map((r) => (
-            <li key={r.label}><a href={r.href} {...out(r.href)}><span className={`ft__ico ft__ico--${r.tone}`}>{r.icon}</span><span><small>{r.label}</small><strong>{r.value}</strong></span><ArrowUpRight size={18} aria-hidden="true" /></a></li>
+            <li key={r.label}><a href={r.href} {...out(r.href)}><span className={`ft__ico ft__ico--${r.tone}`}>{r.icon}</span><span><small>{r.label}</small><strong>{r.value}</strong></span></a></li>
           ))}
         </ul>
         <div className="ft__grid">
@@ -46,7 +46,6 @@ export function SiteFooter() {
             <nav key={title} aria-label={title}><h2>{title}</h2><ul>{links.map(([l, h]) => <li key={l}><a href={h}>{l}</a></li>)}</ul></nav>
           ))}
         </div>
-        <p className="ft__word" aria-hidden="true">NEXA Books</p>
         <div className="ft__notes">
           <p>Product screens use fictional sample data and exclude tax. Feature availability is confirmed when you request pilot access. Live CBMS connection is subject to applicable requirements and activation.</p>
           <p>© {new Date().getFullYear()} NEXA Advisory and Consulting Pvt. Ltd. <a href="#main">Back to top <ArrowUp size={14} aria-hidden="true" /></a></p>

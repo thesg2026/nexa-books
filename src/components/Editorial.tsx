@@ -4,15 +4,13 @@ import { industries } from '../data/industries';
 import { routes } from '../config/site';
 import { Reveal } from '../lib/motion';
 
-const spans = ['b7 bento--navy', 'b5 bento--gold', 'b4', 'b4', 'b4', 'b4', 'b3', 'b5 bento--navy'];
-
 export function Bento() {
   return (
     <ul className="bento">
-      {features.map(({ id, icon: Icon, title, outcome, href, status }, i) => (
-        <li key={id} className={spans[i]}>
+      {features.map(({ id, icon: Icon, title, outcome, href, status }) => (
+        <li key={id}>
           <a href={href}>
-            <span className="bento__icon"><Icon size={26} aria-hidden="true" /></span>
+            <span className="bento__icon"><Icon size={22} aria-hidden="true" /></span>
             <h3>{title}</h3><p>{outcome}</p>
             {status === 'planned' && <span className="nb-tag">Planned</span>}
             <span className="bento__more">Explore <ArrowRight size={16} aria-hidden="true" /></span>
