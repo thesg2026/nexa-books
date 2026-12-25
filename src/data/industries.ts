@@ -1,0 +1,13 @@
+export const industries = [
+  { id: 'services', name: 'Service businesses', intro: 'You bill for work done and need to know which invoices are still unpaid.', steps: [['Agree the job', 'Record the customer and what was agreed.'], ['Raise the invoice', 'Bill the work with a clear due date.'], ['Record the receipt', 'Apply full or part payment to the invoice.'], ['Follow up', 'Read the customer balance and ageing.']], watch: 'Unpaid invoices and their age' },
+  { id: 'trade', name: 'Retail and wholesale', intro: 'You buy and sell stock, often on credit, across a counter or warehouse.', steps: [['Buy stock', 'Enter the supplier bill and quantities.'], ['Keep it by location', 'See what is in each warehouse.'], ['Sell', 'Record a cash, counter or credit sale.'], ['Collect', 'Track what each customer still owes.']], watch: 'Available stock, margin and dues' },
+  { id: 'manufacturing', name: 'Manufacturers', intro: 'You turn materials into products and need the cost of each batch.', steps: [['Buy materials', 'Record purchases into material stock.'], ['Issue to production', 'Move materials into a batch.'], ['Receive finished goods', 'Add the output to stock.'], ['Cost and sell', 'Compare unit cost with selling price.']], watch: 'Unit cost per batch' },
+  { id: 'firms', name: 'Accounting firms', intro: 'You keep books for several client companies and close each one on time.', steps: [['Choose the client', 'Open that company’s books.'], ['Record or review', 'Enter vouchers or check the client’s entries.'], ['Reconcile', 'Match bank and party balances.'], ['Close and export', 'Lock the period and share reports.']], watch: 'Which clients are not yet closed' },
+] as const;
+
+export const industryExtras: Record<string, { uses: [string, string][]; bring: string[] }> = {
+  services: { uses: [['Sales and collections', 'sales'], ['Accounting and close', 'accounting'], ['Payroll', 'payroll']], bring: ['How you bill: per job, monthly or in stages', 'How you follow up unpaid invoices', 'Who records expenses'] },
+  trade: { uses: [['Inventory and POS', 'inventory'], ['Purchases', 'purchases'], ['Sales and collections', 'sales']], bring: ['Number of items and warehouses', 'Cash, counter and credit sales mix', 'How you count stock today'] },
+  manufacturing: { uses: [['Product costing', 'manufacturing'], ['Inventory', 'inventory'], ['Purchases', 'purchases']], bring: ['Main products and their materials', 'How batches are recorded', 'Costs you want in each unit'] },
+  firms: { uses: [['Accounting and close', 'accounting'], ['Banking', 'banking'], ['Reports and permissions', 'reports']], bring: ['Number of client companies', 'Who reviews and who enters', 'Your month-end checklist'] },
+};

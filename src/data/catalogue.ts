@@ -1,0 +1,10 @@
+export const catalogue: Record<string, { who: string; enter: string; updates: string; answers: string; includes: string[] }> = {
+  accounting: { who: 'Accountant', enter: 'Vouchers and adjustments', updates: 'Ledgers, trial balance, locked periods', answers: 'Where did this figure come from?', includes: ['Chart of accounts', 'Journal and other vouchers', 'Ledgers', 'Month-end close'] },
+  sales: { who: 'Owner, cashier', enter: 'Invoices, receipts, credit notes', updates: 'Receivables, sales, stock', answers: 'Who still owes me money?', includes: ['Invoices', 'Receipts and collections', 'Credit notes', 'Customer statements'] },
+  purchases: { who: 'Accountant, purchaser', enter: 'Supplier bills, expenses, payments', updates: 'Payables, stock, costs', answers: 'What must we pay, and when?', includes: ['Purchase bills', 'Supplier balances', 'Expenses', 'Payments'] },
+  banking: { who: 'Accountant', enter: 'Statement lines and matches', updates: 'Cash and bank balances', answers: 'Do the books agree with the bank?', includes: ['Cash book', 'Bank accounts', 'Reconciliation', 'Unmatched items'] },
+  inventory: { who: 'Storekeeper, counter staff', enter: 'Receipts, transfers, POS sales', updates: 'Quantity and value by location', answers: 'What can we sell today?', includes: ['Warehouses', 'Stock movements', 'Retail POS', 'Stock valuation'] },
+  manufacturing: { who: 'Production, accountant', enter: 'Materials used and output', updates: 'Material and finished stock, unit cost', answers: 'What did this batch cost?', includes: ['Bill of materials', 'Material issue', 'Finished goods', 'Product costing'] },
+  payroll: { who: 'Accountant', enter: 'Salaries and asset records', updates: 'Expense, liabilities, depreciation', answers: 'What are staff and assets costing?', includes: ['Salary entries', 'Deductions', 'Asset register', 'Depreciation'] },
+  reports: { who: 'Owner, accountant', enter: 'Fiscal year and user roles', updates: 'Report periods and access', answers: 'Who can see and change what?', includes: ['Financial reports', 'BS dates and fiscal year', 'PAN/VAT details', 'Team permissions'] },
+};

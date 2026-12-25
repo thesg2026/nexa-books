@@ -1,0 +1,13 @@
+:root{
+  --nb-navy:#0B1F3B; --nb-navy-700:#17335C;
+  --nb-gold:#D4AF37;            /* decoration, and text on navy only */
+  --nb-gold-ink:#745A08;        /* gold-toned text on light surfaces */
+  --nb-ivory:#FAF7F0; --nb-white:#FFFFFF;
+  --nb-slate:#4A5A70; --nb-line:#E4DED0; --nb-control-line:#7C8798;
+  --nb-success:#1F6B45; --nb-focus:#1D5FD0;
+  --nb-radius:14px; --nb-radius-sm:12px;
+  --nb-shadow:0 1px 2px rgb(11 31 59/.06),0 18px 40px -24px rgb(11 31 59/.28);
+  --nb-serif:'Source Serif 4 Variable',Georgia,serif;
+  --nb-sans:'Inter Variable',system-ui,sans-serif;
+  --nb-wrap:1184px;
+}
