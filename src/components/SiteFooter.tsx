@@ -6,7 +6,7 @@ const cols: [string, [string, string][]][] = [
   ['Product', [['Product Preview', routes.preview], ['Sample reports', `${routes.preview}#reports`], ['Pricing', routes.pricing], ['Why NEXA Books', routes.why]]],
   ['Features', [['Accounting', `${routes.features}#accounting`], ['Sales and billing', `${routes.features}#sales`], ['Inventory and POS', `${routes.features}#inventory`], ['Banking', `${routes.features}#banking`], ['All features', routes.features]]],
   ['Industries', [['Service businesses', `${routes.industries}#services`], ['Retail and wholesale', `${routes.industries}#trade`], ['Manufacturers', `${routes.industries}#manufacturing`], ['Accounting firms', `${routes.industries}#firms`]]],
-  ['Company', [['About', routes.about], ['Resources', routes.resources], ['FAQs', routes.faqs], ['Contact', routes.contact]]],
+  ['Company', [['About', routes.about], ['Resources', routes.resources], ['FAQs', routes.faqs], ['Contact', routes.contact], ['Log in', routes.login], ['Sign up', routes.signup]]],
 ];
 
 const reach = [

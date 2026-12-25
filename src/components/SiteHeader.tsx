@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent, type MouseEvent as RMouseEvent } from 'react';
-import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
-import { routes, enquiry } from '../config/site';
+import { ArrowRight, ChevronDown, Menu, X, Phone, Mail } from 'lucide-react';
+import { routes, enquiry, contact, app } from '../config/site';
 import { menus } from '../data/menu';
 
 const desktopHover = () => matchMedia('(hover: hover) and (min-width: 1061px)').matches;
@@ -11,6 +11,13 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
   const [drawer, setDrawer] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const timer = useRef<number>(undefined);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 40);
+    on(); window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
 
   const close = () => { clearTimeout(timer.current); setOpen(null); setDrawer(false); };
 
@@ -38,8 +45,17 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
   const press = (label: string) => (e: RMouseEvent) => setOpen((o) => (e.detail > 0 && desktopHover() ? label : o === label ? null : label));
 
   return (
-    <header className="hd" ref={ref}>
-      <a className="nb-skip" href="#main">Skip to content</a>
+    <>
+    <a className="nb-skip" href="#main">Skip to content</a>
+    <div className="top">
+      <div className="nb-wrap top__row">
+        <p>Accounting software by NEXA Advisory and Consulting</p>
+        <a href={contact.phoneHref}><Phone size={14} aria-hidden="true" />{contact.phoneDisplay}</a>
+        <a href={enquiry.general}><Mail size={14} aria-hidden="true" />{contact.email}</a>
+        <a className="top__cta" href={enquiry.pilot}>Request Pilot Access <ArrowRight size={14} aria-hidden="true" /></a>
+      </div>
+    </div>
+    <header className={`hd${scrolled ? ' is-scrolled' : ''}`} ref={ref}>
       <div className="nb-wrap hd__row">
         <a className="hd__brand" href={routes.home} onClick={close}>
           <span className="hd__mark" aria-hidden="true">N</span>
@@ -72,9 +88,17 @@ export function SiteHeader({ path = '/' }: { path?: string }) {
               </li>
             ))}
           </ul>
+          <div className="hd__drawerfoot">
+            <a className="nb-btn nb-btn--line" href={app.loginUrl} onClick={close}>Log in</a>
+            <a className="nb-btn nb-btn--navy" href={enquiry.pilot} onClick={close}>Request Pilot Access</a>
+          </div>
         </nav>
-        <a className="nb-btn nb-btn--gold hd__cta" href={enquiry.pilot}>Request Pilot Access</a>
+        <div className="hd__auth">
+          <a className="hd__login" href={app.loginUrl} onClick={close}>Log in</a>
+          <a className="nb-btn nb-btn--navy hd__signup" href={app.signupUrl} onClick={close}>Sign up</a>
+        </div>
       </div>
     </header>
+    </>
   );
 }

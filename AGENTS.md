@@ -8,6 +8,8 @@ NEXA Books public website (Phase 1): marketing pages, fictional product demos an
 - Keep demo data fictional, labelled "Sample data" and excluding tax. Sample figures live in `src/data/demo.ts`.
 - Contact details live only in `src/config/site.ts`. Prices are provisional.
 - Keep existing page addresses working.
+- The login and signup pages are disabled placeholders. Do not collect passwords here. Connect the real app through `app` in `src/config/site.ts`.
+- The design is flat: no CSS gradients.
 - Do not deploy unless the owner asks.
 
 ## Before committing

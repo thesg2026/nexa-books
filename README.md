@@ -2,7 +2,9 @@
 
 React, TypeScript and Vite. Install Node 22 or newer, run `npm ci`, then `npm run dev`, `npm run build`, or `npm run build:preview` (single HTML file).
 
-Pages: / /features /industries /product-preview /pricing /resources /faqs /why-nexa-books /about /contact
+Login and signup are placeholders; set `app` in `src/config/site.ts` when the backend is ready.
+
+Pages: / /features /industries /product-preview /pricing /resources /faqs /why-nexa-books /about /contact /login /signup
 
 ## Work in VS Code
 First time: `git clone https://github.com/thesg2026/nexa-books.git`, open the folder, then run `npm ci` and `npm run dev`.

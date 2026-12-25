@@ -4,6 +4,7 @@ import { contact } from '../config/site';
 export type Reply = { text: string; link?: [string, string] };
 
 const rules: { keys: RegExp; reply: Reply }[] = [
+  { keys: /log ?in|sign ?(up|in)|register|my account|password/i, reply: { text: 'Online accounts are not open yet. You can request pilot access.', link: ['Request pilot access', '/contact#pilot'] } },
   { keys: /price|cost|plan|fee|npr|paisa|rate/i, reply: { text: faqs.find((f) => f.group === 'Pricing')!.a, link: ['See pricing', '/pricing'] } },
   { keys: /excel|switch|migrat|import|move/i, reply: { text: faqs[0].a, link: ['Switching checklist', '/resources'] } },
   { keys: /ird|cbms|vat|tax|e-?bill/i, reply: { text: faqs.find((f) => f.q.includes('CBMS'))!.a, link: ['Contact the team', '/contact'] } },

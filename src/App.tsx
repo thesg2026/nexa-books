@@ -12,11 +12,12 @@ import { Features } from './pages/Features';
 import { Industries } from './pages/Industries';
 import { Preview } from './pages/Preview';
 import { Pricing } from './pages/Pricing';
+import { Account } from './pages/Account';
 import { Resources, Faqs, Why, About, Contact } from './pages/Info';
 
 const titles: Record<string, string> = {
   [routes.home]: 'Accounting software for Nepal', [routes.features]: 'Features', [routes.industries]: 'Industries', [routes.preview]: 'Product Preview',
-  [routes.pricing]: 'Pricing', [routes.resources]: 'Resources', [routes.faqs]: 'FAQs', [routes.why]: 'Why NEXA Books', [routes.about]: 'About', [routes.contact]: 'Contact',
+  [routes.pricing]: 'Pricing', [routes.resources]: 'Resources', [routes.faqs]: 'FAQs', [routes.why]: 'Why NEXA Books', [routes.about]: 'About', [routes.contact]: 'Contact', [routes.login]: 'Log in', [routes.signup]: 'Sign up',
 };
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
   const page = {
     [routes.home]: <Home />, [routes.features]: <Features />, [routes.industries]: <Industries anchor={anchor} tick={tick} />, [routes.preview]: <Preview />,
     [routes.pricing]: <Pricing />, [routes.resources]: <Resources />, [routes.faqs]: <Faqs />, [routes.why]: <Why />, [routes.about]: <About />, [routes.contact]: <Contact />,
+    [routes.login]: <Account mode="login" />, [routes.signup]: <Account mode="signup" />,
   }[path] ?? <div className="sec"><div className="nb-wrap"><h2>Page not found</h2><p><a href={routes.home}>Go to the homepage</a></p></div></div>;
 
   return (

@@ -11,7 +11,7 @@ export function Bento() {
     <ul className="bento">
       {features.map(({ id, icon: Icon, title, outcome, href, status }, i) => (
         <li key={id} className={spans[i]}>
-          <a href={href} onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`); }}>
+          <a href={href}>
             <span className="bento__icon"><Icon size={26} aria-hidden="true" /></span>
             <h3>{title}</h3><p>{outcome}</p>
             {status === 'planned' && <span className="nb-tag">Planned</span>}

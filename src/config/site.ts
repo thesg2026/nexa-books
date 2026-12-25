@@ -12,7 +12,15 @@ export const contact = {
 } as const;
 
 /** Change these if the repository already uses different paths. */
+/**
+ * Accounts are not connected yet. When the accounting app is ready, point these
+ * at it (for example https://app.example.com/login) and set `live` to true.
+ */
+export const app = { loginUrl: '/login', signupUrl: '/signup', live: false };
+
 export const routes = {
+  login: '/login',
+  signup: '/signup',
   home: '/',
   features: '/features',
   industries: '/industries',
